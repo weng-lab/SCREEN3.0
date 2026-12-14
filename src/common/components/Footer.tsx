@@ -100,6 +100,7 @@ export default function Footer() {
                       color="inherit"
                       width={"fit-content"}
                       variant="subtitle2"
+                      prefetchOnIntent
                     >
                       {link.name}
                     </LinkComponent>

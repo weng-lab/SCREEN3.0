@@ -2,6 +2,7 @@ export * from "./useDistanceAnchor";
 export * from "./useEntityHeaderHeight";
 export * from "./useEntityTabsHeight";
 export * from "./useHeaderHeight";
+export * from "./useIntentPrefetch";
 export * from "./useGrowOnScroll";
 export * from "./usePlotDownload";
 export * from "./useScrollReset";
