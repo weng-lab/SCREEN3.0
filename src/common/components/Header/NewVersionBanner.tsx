@@ -62,7 +62,12 @@ const NewVersionBanner = () => {
           </Box>
         </Typography>
         <Typography variant="body2">
-          <LinkComponent href={"/about/versions"} underline="hover" sx={{ color: "#FFFFFF", fontWeight: 600 }}>
+          <LinkComponent
+            href={"/about/versions"}
+            underline="hover"
+            sx={{ color: "#FFFFFF", fontWeight: 600 }}
+            prefetchOnIntent
+          >
             <u>Details →</u>
           </LinkComponent>
         </Typography>

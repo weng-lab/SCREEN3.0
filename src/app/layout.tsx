@@ -6,7 +6,6 @@ const HOMEPAGE_DESCRIPTION =
   "Explore candidate cis-regulatory elements (cCREs) from ENCODE. Search genes, cCREs, variants, GWAS studies, and genomic regions across human (GRCh38) and mouse (mm10).";
 import { CssBaseline } from "@mui/material";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v13-appRouter";
-import { Analytics } from "@vercel/analytics/next";
 import { ApolloWrapper } from "common/apollo/ApolloWrapper";
 import { OpenEntitiesContextProvider } from "common/OpenEntitiesContext";
 import { MenuControlProvider } from "common/components/MenuContext";
@@ -15,6 +14,7 @@ import { Suspense } from "react";
 import { loadErrorMessages, loadDevMessages } from "@apollo/client/dev";
 import ClientAppWrapper from "common/components/ClientAppWrapper";
 import Theme from "common/components/Theme";
+import SiteAnalytics from "common/components/SiteAnalytics";
 
 /**
  * Site-wide metadata defaults, which double as the homepage's own metadata -- page.tsx is a
@@ -80,7 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Suspense>
         <CssBaseline />
         <MuiXLicense />
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );
