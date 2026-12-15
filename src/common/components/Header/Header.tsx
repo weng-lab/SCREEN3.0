@@ -7,7 +7,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { useMenuControl } from "common/components/MenuContext";
-import { useScrollToSearch } from "common/hooks/ui";
+import { useIntentPrefetch, useScrollToSearch } from "common/hooks/ui";
 import { Assembly } from "common/types/globalTypes";
 import MobileMenu from "./MobileMenu";
 import MaintenanceBanner from "./MaintenanceBanner";
@@ -25,6 +25,7 @@ function Header({ maintenance }: ResponsiveAppBarProps) {
   const { openMenu } = useMenuControl();
   const pathname = usePathname();
   const handleFocusSearch = useScrollToSearch();
+  const logoPrefetch = useIntentPrefetch();
 
   // Owned here so the desktop selector and the mobile drawer stay in sync
   const [assembly, setAssembly] = useState<Assembly>("GRCh38");
@@ -36,7 +37,7 @@ function Header({ maintenance }: ResponsiveAppBarProps) {
       {maintenance && <MaintenanceBanner />}
       <Toolbar sx={{ justifyContent: "space-between", backgroundColor: "primary.main" }}>
         <Stack direction={"row"} spacing={1}>
-          <Box component={Link} href={"/"} height={45} width={110}>
+          <Box component={Link} href={"/"} {...logoPrefetch} height={45} width={110}>
             <Image
               priority
               src="/on-dark.svg"

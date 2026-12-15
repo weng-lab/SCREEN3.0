@@ -29,7 +29,7 @@ function NavItem({ page }: { page: PageInfo }) {
       onMouseLeave={handleCloseDropdown}
       sx={{ mr: 2 }}
     >
-      <LinkComponent display={"flex"} color="primary.contrastText" href={page.link} underline="none">
+      <LinkComponent display={"flex"} color="primary.contrastText" href={page.link} underline="none" prefetchOnIntent>
         {page.pageName}
         {page.subPages && <ArrowDropDownIcon />}
       </LinkComponent>
